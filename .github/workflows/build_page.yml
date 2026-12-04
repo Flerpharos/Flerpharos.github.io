@@ -22,7 +22,7 @@ jobs:
       - name: Setup Adapter for SSG
         run: |
           rm svelte.config.js
-          mv svelte-config.deploy.js svelte-config.js
+          mv svelte.config.deploy.js svelte.config.js
 
       - name: Build Static Sveltekit
         run: |
@@ -30,13 +30,13 @@ jobs:
           pnpm run build
 
       - name: Upload Site Artifacts
-        uses: actions/upload-pages/artifact@v3
+        uses: actions/upload-pages-artifact@v3
         with:
           path: build/
   
   deploy:
     needs: build
-    if: github.ref == 'refs/heads/deploy'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       pages: write

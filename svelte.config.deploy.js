@@ -18,6 +18,9 @@ const config = {
 			precompress: false,
 			strict: true
 		}),
+		prerender: {
+			handleHttpError: 'warn'
+		},
 		alias: {
 			$components: 'lib/components/index.ts'
 		}
